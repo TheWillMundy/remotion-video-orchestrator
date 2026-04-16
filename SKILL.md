@@ -43,15 +43,34 @@ Before building, convert the user request into a short internal brief:
 
 If the user is vague, make a smart first pass instead of bouncing immediately.
 
-### Step 2, locate brand ingredients early
+### Step 2, locate brand and preference ingredients early
 
 Ask early, in one or two lines when needed:
 - are there approved brand assets, templates, end cards, or guidelines I should use?
 - where do they live, or what skill / system should I use to find them?
+- are there existing taste preferences, prior examples, or saved directions I should reuse?
 
 If the user is in a work context and brand ingredients are likely to matter, do not skip this.
 
-### Step 3, choose the primary build strategy
+### Step 3, load or establish the user's taste lens
+
+Before locking the plan, identify what is already known about the user's taste and what still needs to be learned.
+
+Capture or reuse signals such as:
+- what the user asked for
+- the first plan or output direction the agent proposed
+- where the user pushed back
+- what language or examples clicked
+- where the final direction landed
+- where approved assets, templates, or companion skills live
+
+Treat this as a lightweight preference loop, not a bureaucratic log.
+The goal is to reduce repeated asking, improve personalization over time, and translate the user's intent more accurately on future runs.
+
+Read `references/preference-loop.md` for the intended capture pattern.
+Use `references/preference-memory.md` as the relative-path memory file for durable taste and preference capture.
+
+### Step 4, choose the primary build strategy
 
 Choose a primary build strategy before touching code, but do not pretend the video must come from only one mode.
 A full video will often layer several of these together.
@@ -71,7 +90,7 @@ It is `what should lead the build, and what other ingredients should be composed
 
 If multiple strategies fit, prefer the highest-leverage reusable starting point and then compose freely from there.
 
-### Step 4, define continuity targets
+### Step 5, define continuity targets
 
 Identify what must stay stable:
 - brand palette
@@ -86,7 +105,7 @@ Identify what must stay stable:
 
 Do this before planning scenes.
 
-### Step 5, choose the ingredient stack
+### Step 6, choose the ingredient stack
 
 Choose the ingredient stack based on what best serves the user's intent and the final video's quality.
 
@@ -105,7 +124,7 @@ The judgment call is not whether to avoid them, but what role they should play, 
 
 If approved assets or brand wrappers exist, prefer them over invented substitutes when they support the goal, but do not over-index on them when translating the user's intent clearly requires new imagery.
 
-### Step 6, produce a shot plan before rendering
+### Step 7, produce a shot plan before rendering
 
 Create a shot plan that includes:
 - beat / scene purpose
@@ -119,14 +138,17 @@ Create a shot plan that includes:
 
 If the shot plan feels weak, fix it before writing code.
 
-### Step 7, assemble and explain
+### Step 8, assemble and explain
 
 When operating autonomously, tell the user what the video will likely look like:
 - overall structure
-- where Veo or other generated footage appears
+- where Veo, Nano Banana stills, or other generated media appears
 - which Bits/templates are being adapted
 - where approved brand assets appear
 - how the CTA lands
+
+After a meaningful interaction, capture any durable preference signal so future runs get sharper.
+Do not wait for a formal "remember this" if the pattern is clearly useful.
 
 ## Composition ontology
 
@@ -243,12 +265,13 @@ Before calling a composition good, check:
 When output feels bad, diagnose in this order:
 1. wrong primary build strategy
 2. wrong asset strategy
-3. weak shot plan
-4. too much copy for the runtime
-5. poor motion preset choice
-6. weak continuity rules
-7. generated media used in the wrong role
-8. only then, consider rewriting copy or prompts
+3. weak or missing preference understanding
+4. weak shot plan
+5. too much copy for the runtime
+6. poor motion preset choice
+7. weak continuity rules
+8. generated media used in the wrong role
+9. only then, consider rewriting copy or prompts
 
 ## Educate the user through the ontology
 
@@ -290,6 +313,8 @@ Read these files as needed:
 - `references/veo-integration.md` for integration guidance around generated-footage roles in the edit
 - `references/prompt-showcase-notes.md` for selected Remotion prompt-showcase prompts, used only as evidence of prompt shape and detail level, not as user-facing examples or proof of output quality
 - `references/companion-skills.md` for companion-skill checks, routing rules, and install guidance
+- `references/preference-loop.md` for the personalization and self-healing capture loop
+- `references/preference-memory.md` as the relative-path preference memory file to read from and write to over time
 
 These references are routing aids.
 They should not create a false sense that this skill alone contains enough depth to replace the companion skills.
